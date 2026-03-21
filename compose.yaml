@@ -4,7 +4,7 @@ services:
     ports:
       - '27017:27017'
     networks:
-      - 'backend-nw'
+      - ${BACKNETWORK}
     volumes:
       - ${DB_VOLUMES}:/data/db
     restart: unless-stopped
@@ -24,3 +24,5 @@ volumes:
 networks:
   backend-nw:
     name: ${BACKNETWORK}
+  frontend-nw:
+    name: ${FRONTNETWORK}
