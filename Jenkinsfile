@@ -28,12 +28,14 @@ pipeline{
         }
 
         stage('deployment'){
+            steps{
               sh """
 
                 docker compose -p ${PROJECT} --env-file /opt/secretes/.env down || true
                 docker compose -p ${PROJECT} --env-file /opt/secretes/.env up -d
 
               """
+            }
         }
     }
 }
