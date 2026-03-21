@@ -20,7 +20,7 @@ pipeline{
 
                     sh '''
                     echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-                    docker build -t ${DOCKERIMG}
+                    docker build -t ${DOCKERIMG} .
                     docker push ${DOCKERIMG}
                     '''
                 }
