@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mongo
+    ports:
+      - '27017:27017'
+    networks:
+      - 'backend-nw'
+    volumes:
+      - ${DB_VOLUMES}:/data/db
+    restart: unless-stopped
+  
+  backend:
+    image: ${DOCKERIMG}
+    ports:
+      - '4545:4545'
+    networks:
+      - ${BACKNETWORK}
+      - ${FRONTNETWORK}
+    restart: ${RESTARTPOLICY}
+
+volumes:
+  db-vol:
+    name: ${DB_VOLUMES}
+networks:
+  backend-nw:
+    name: ${BACKNETWORK}
